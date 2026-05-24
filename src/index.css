@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --color-gold: #D4AF37;
+  --color-gold-dark: #B8860B;
+  --color-gold-light: #F9E29C;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-white font-sans antialiased;
+  }
+}
+
+@utility gold-gradient {
+  background: linear-gradient(135deg, #D4AF37 0%, #F9E29C 50%, #B8860B 100%);
+}
+
+@layer components {
+  .luxury-inner-gradient {
+    background: linear-gradient(135deg, #D4AF37 0%, #F9E29C 50%, #B8860B 100%);
+  }
+
+  .luxury-input {
+    @apply w-full bg-white text-black border-none rounded-lg p-3 focus:ring-2 focus:ring-[var(--color-gold)] transition-all outline-none;
+  }
+  
+  .luxury-button {
+    @apply text-black font-bold py-3 px-6 rounded-lg transition-transform active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider;
+    background: linear-gradient(135deg, #D4AF37 0%, #F9E29C 50%, #B8860B 100%);
+  }
+}
